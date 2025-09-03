@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clock and Date</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+            direction: rtl;
+        }
+        #clock {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        #date {
+            font-size: 24px;
+            color: #555;
+            margin-bottom: 20px;
+        }
+        #adContainer {
+            width: 300px;
+            height: 200px;
+            overflow: hidden;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+        }
+        #adContainer img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+        #adContainer img.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div id="clock"></div>
+    <div id="date"></div>
+    <div id="adContainer">
+        <img src="./imgs/car1.jpeg" class="active">
+        <img src="./imgs/car2.jpeg">
+        <img src="./imgs/car3.jpeg">
+        <img src="./imgs/car4.jpeg">
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            const timeString = `${hours}:${minutes}:${seconds}`;
+
+            const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+            const day = days[now.getDay()];
+            const date = String(now.getDate()).padStart(2, '0');
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const year = now.getFullYear();
+            const dateString = `${day} ${date}/${month}/${year}`;
+
+            document.getElementById('clock').textContent = timeString;
+            document.getElementById('date').textContent = dateString;
+        }
+
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        const ads = document.querySelectorAll('#adContainer img');
+        let currentAd = 0;
+
+        function showNextAd() {
+            ads[currentAd].classList.remove('active');
+            currentAd = (currentAd + 1) % ads.length;
+            ads[currentAd].classList.add('active');
+        }
+
+        setInterval(showNextAd, 3000);
+    </script>
+</body>
+</html>
